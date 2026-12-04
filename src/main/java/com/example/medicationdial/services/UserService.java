@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.medicationdial.data.UsersData;
 import com.example.medicationdial.enums.UserRole;
-import com.example.medicationdial.models.UserModels;
+import com.example.medicationdial.models.UserModel;
 import com.example.medicationdial.repository.UserRepository;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -24,20 +24,24 @@ public class UserService implements UserDetailsService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // Spring Security girişte bu metodu çağırır: e-postayla kullanıcıyı bulur,
+    // şifreyi BCrypt ile kendisi karşılaştırır.
     @Override
     public UserDetails loadUserByUsername(String userEmail) throws UsernameNotFoundException {
-        UserModels user = userRepository.findByUserEmail(userEmail)
-                .orElseThrow(() -> new UsernameNotFoundException("Kullanıcı bulunamadı: " + userEmail));
+        String email = userEmail == null ? "" : userEmail.trim().toLowerCase();
+        UserModel user = userRepository.findByUserEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Kullanıcı bulunamadı: " + email));
 
         UserRole role = user.getUserRole() != null ? user.getUserRole() : UserRole.USER;
         return User.withUsername(user.getUserEmail())
+                // DB'deki değer zaten BCrypt hash'i: tekrar encode ETME, olduğu gibi ver
                 .password(user.getPassword())
                 .roles(role.name())
                 .build();
     }
 
     @Transactional
-    public UserModels register(UsersData userdata) {
+    public UserModel register(UsersData userdata) {
         if (userRepository.existsByUserEmail(userdata.getUserEmail())) {
             throw new IllegalArgumentException("Bu e-posta zaten kayıtlı");
         }
@@ -45,14 +49,14 @@ public class UserService implements UserDetailsService {
                 ? userdata.getUserRole()
                 : UserRole.USER;
 
-        UserModels users = new UserModels();
-        users.setUserEmail(userdata.getUserEmail());
-        users.setUserName(userdata.getUserName());
-        users.setUserRole(role);
-        users.setUserSurname(userdata.getUserSurname());
-        users.setPassword(passwordEncoder.encode(userdata.getUserPassword()));
+        UserModel user = new UserModel();
+        user.setUserEmail(userdata.getUserEmail().trim().toLowerCase());
+        user.setUserName(userdata.getUserName());
+        user.setUserSurname(userdata.getUserSurname());
+        user.setUserRole(role);
+        user.setPassword(passwordEncoder.encode(userdata.getUserPassword()));
 
-        return userRepository.save(users);
+        return userRepository.save(user);
     }
 
 }

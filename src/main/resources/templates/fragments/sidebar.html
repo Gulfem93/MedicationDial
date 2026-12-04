@@ -3,7 +3,7 @@
 <!--
     Sol kenar çubuğu (logo, menü, bilgi notu, profil).
     layout/main.html tarafından her sayfaya eklenir.
-    Gerekli model değerleri: activePage (controller), initials / firstName / surnameUpper (SidebarModelAdvice)
+    Gerekli model değerleri: activePage (controller), initials / firstName / surnameUpper / userEmail (SidebarModelAdvice)
 -->
 <body>
     <div class="class_leftSidebar" th:fragment="leftSidebar">
@@ -83,14 +83,114 @@
             <span>+Append Medication</span>
         </a>
 
-        <div class="profile">
-            <div class="profileAvatar"><span th:text="${initials}">GI</span></div>
-            <div class="profileName">
-                <span class="profileName_name"
-                    th:text="|${firstName} ${surnameUpper}|">Gülfem IŞIK</span>
-                <span class="profileName_doze">4 ilaç · 6 doz/gün</span>
+        <!-- SOL: Profil butonu + açılır menü. Menü başta kapalı, isme tıklayınca açılır. -->
+        <div class="profileMenu" id="profileMenu">
+
+            <!-- Açılır menü (butonun üstünde açılır) -->
+            <div class="profileMenu_panel" id="profileMenuPanel" role="menu" hidden>
+                <div class="profileMenu_head">
+                    <span class="profileMenu_name" th:text="|${firstName} ${surnameUpper}|">Gülfem IŞIK</span>
+                    <span class="profileMenu_email" th:text="${userEmail}">gulfem@ornek.com</span>
+                </div>
+
+                <!-- /profil -> AccountController -> fragments/account/profile.html -->
+                <a class="profileMenu_item" role="menuitem" th:href="@{/profil}"
+                   th:classappend="${activePage == 'profile'} ? 'is-active'">
+                    <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+
+                <!-- /bildirim-ayarlari -> AccountController -> fragments/account/notification-settings.html -->
+                <a class="profileMenu_item" role="menuitem" th:href="@{/bildirim-ayarlari}"
+                   th:classappend="${activePage == 'notificationSettings'} ? 'is-active'">
+                    <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+                    <span>Notification Settings</span>
+                </a>
+
+                <!-- /cikis -> AccountController -> fragments/account/logout.html -->
+                <a class="profileMenu_item profileMenu_item--danger" role="menuitem" th:href="@{/login}"
+                   th:classappend="${activePage == 'logout'} ? 'is-active'">
+                    <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 4h4v16h-4"/>
+                        <path d="M10 8l-4 4 4 4M6 12h10"/>
+                    </svg>
+                    <span>Logout</span>
+                </a>
             </div>
+
+            <button class="btn_profile" type="button" id="profileMenuButton"
+                    aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenuPanel">
+                <div class="profile">
+                    <div class="profileAvatar"><span th:text="${initials}">GI</span></div>
+                    <div class="profileName">
+                        <span class="profileName_name"
+                            th:text="|${firstName} ${surnameUpper}|">Gülfem IŞIK</span>
+                        <span class="profileName_doze">4 ilaç · 6 doz/gün</span>
+                    </div>
+                    <svg class="profileChevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 14l5-5 5 5"/>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Menüyü açıp kapatan kod (ayrı JS dosyası gerekmez) -->
+            <script>
+                (function () {
+                    function init() {
+                        var root = document.getElementById('profileMenu');
+                        if (!root || root.dataset.ready) return;
+                        root.dataset.ready = 'true';
+
+                        var button = document.getElementById('profileMenuButton');
+                        var panel = document.getElementById('profileMenuPanel');
+
+                        function open() {
+                            panel.hidden = false;
+                            button.setAttribute('aria-expanded', 'true');
+                            root.classList.add('is-open');
+                        }
+
+                        function close() {
+                            panel.hidden = true;
+                            button.setAttribute('aria-expanded', 'false');
+                            root.classList.remove('is-open');
+                        }
+
+                        // İsme tıklayınca aç / tekrar tıklayınca kapat
+                        button.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            if (panel.hidden) { open(); } else { close(); }
+                        });
+
+                        // Menünün dışına tıklayınca kapat
+                        document.addEventListener('click', function (e) {
+                            if (!root.contains(e.target)) close();
+                        });
+
+                        // Esc ile kapat
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape' && !panel.hidden) {
+                                close();
+                                button.focus();
+                            }
+                        });
+                    }
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', init);
+                    } else {
+                        init();
+                    }
+                })();
+            </script>
         </div>
+
     </div>
 </body>
 </html>

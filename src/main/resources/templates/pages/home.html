@@ -59,7 +59,7 @@
 
             <div class="nowCard__info">
                 <span class="nowCard__badge">Now</span>
-                <span class="nowCard__time">11:00</span>
+                <span class="nowCard__time" th:text="${#temporals.format(now, 'HH:mm')}">11:00</span>
                 <span class="nowCard__name">Eye drops · 2 drops</span>
                 <span class="nowCard__window">Confirm window 10:00–12:00 · 1 h 45 min left</span>
                 <div class="nowCard__actions">
@@ -127,80 +127,26 @@
                     <li class="legend__item legend__item--next">Up next</li>
                 </ul>
             </div>
-            <ol class="planList">
-                <li class="planRow is-taken">
-                    <span class="planRow__time">07:30</span>
+            <!-- Bugünün dozları: MedicationService.todayPlanForUser (HomeModelAdvice ekler) -->
+            <ol class="planList" th:unless="${#lists.isEmpty(todayPlan)}">
+                <li th:each="item : ${todayPlan}" class="planRow" th:classappend="'is-' + ${item.status}">
+                    <span class="planRow__time" th:text="${item.time}">09:00</span>
                     <span class="planRow__dot" aria-hidden="true"></span>
                     <div class="planRow__info">
                         <div class="planRow__title">
-                            <span class="planRow__name">Stomach protector</span>
-                            <span class="statusPill statusPill--taken">Taken</span>
+                            <span class="planRow__name" th:text="${item.name}">Medication</span>
+                            <span class="statusPill" th:classappend="'statusPill--' + ${item.status}"
+                                  th:text="${item.statusLabel()}">Up next</span>
                         </div>
-                        <span class="planRow__sub">1 capsule · empty stomach · taken 07:34</span>
+                        <span class="planRow__sub" th:text="${item.sub}">1 tablet · 08:00–10:00</span>
                     </div>
-                    <button type="button" class="planBtn planBtn--ghost">Undo</button>
-                </li>
-                <li class="planRow is-missed">
-                    <span class="planRow__time">09:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Blood pressure pill</span>
-                            <span class="statusPill statusPill--missed">Missed</span>
-                        </div>
-                        <span class="planRow__sub">1 tablet · window ended 10:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--outline">Took late</button>
-                </li>
-                <li class="planRow is-now">
-                    <span class="planRow__time">11:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Eye drops</span>
-                            <span class="statusPill statusPill--now">Now</span>
-                        </div>
-                        <span class="planRow__sub">2 drops · 10:00–12:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--primary">Taken</button>
-                </li>
-                <li class="planRow is-next">
-                    <span class="planRow__time">14:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Vitamin D</span>
-                            <span class="statusPill statusPill--next">Up next</span>
-                        </div>
-                        <span class="planRow__sub">1 drop · with lunch · 12:00–16:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--muted">Skip</button>
-                </li>
-                <li class="planRow is-next">
-                    <span class="planRow__time">17:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Eye drops</span>
-                            <span class="statusPill statusPill--next">Up next</span>
-                        </div>
-                        <span class="planRow__sub">2 drops · 16:00–18:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--muted">Skip</button>
-                </li>
-                <li class="planRow is-next">
-                    <span class="planRow__time">21:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Blood pressure pill</span>
-                            <span class="statusPill statusPill--next">Up next</span>
-                        </div>
-                        <span class="planRow__sub">1 tablet · 20:00–22:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--muted">Skip</button>
+                    <!-- Butonlar henüz bir işlem yapmıyor (doz kaydı eklenince bağlanacak) -->
+                    <button type="button" class="planBtn planBtn--primary" th:if="${item.status == 'now'}">Taken</button>
+                    <button type="button" class="planBtn planBtn--outline" th:if="${item.status == 'missed'}">Took late</button>
+                    <button type="button" class="planBtn planBtn--muted" th:if="${item.status == 'next'}">Skip</button>
                 </li>
             </ol>
+            <p class="emptyState" th:if="${#lists.isEmpty(todayPlan)}">No doses scheduled for today.</p>
         </section>
 
         <div class="sideCol">

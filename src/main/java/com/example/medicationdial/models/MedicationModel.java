@@ -39,17 +39,17 @@ import lombok.Setter;
 @Getter
 @Setter
 @Table(name = "medications")
-public class MedicationModels {
+public class MedicationModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "medicationsid")
     private Long medicationsId;
 
-    // İlacın sahibi olan kullanıcı
+    // İlacın sahibi olan kullanıcı (çok ilaç → bir kullanıcı)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "usersid", nullable = false)
-    private UserModels user;
+    private UserModel user;
 
     // İlaç adı — "Örn. Tansiyon ilacı"
     @NotBlank
@@ -96,6 +96,7 @@ public class MedicationModels {
 
     // Onay aralığı (saat)
     @NotNull
+    @Min(1)
     @Column(name = "confirm_window_hours", nullable = false)
     private Integer confirmWindowHours;
 
