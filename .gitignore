@@ -38,3 +38,6 @@ out/
 
 ### Maven ###
 target/
+
+### Local config ###
+src/main/resources/*-dev.yml
