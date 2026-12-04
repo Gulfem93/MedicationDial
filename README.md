@@ -40,8 +40,8 @@
 ### 1. Projeyi indirin
 
 ```bash
-git clone https://github.com/Gulfem93/MedicationTracking.git
-cd MedicationTracking
+git clone https://github.com/Gulfem93/MedicationDial.git
+cd MedicationDial
 ```
 
 ### 2. Veritabanını oluşturun
@@ -49,7 +49,7 @@ cd MedicationTracking
 MySQL'de boş bir veritabanı açın:
 
 ```sql
-CREATE DATABASE medicationtracking;
+CREATE DATABASE medicationdial;
 ```
 
 Tabloları elle oluşturmanıza gerek yok. Uygulama ilk açılışta `users` tablosunu kendisi oluşturur (`ddl-auto: update`).
@@ -61,7 +61,7 @@ Bağlantı bilgileri `src/main/resources/application-{profil}.yml` (`dev` profil
 ```yaml
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/medicationtracking
+    url: jdbc:mysql://localhost:3306/medicationdial
     username: root
     password: <MySQL şifreniz>
 ```
