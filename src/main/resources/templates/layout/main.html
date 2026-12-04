@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!--
+    Ortak iskelet: <head> + sol menü + üst çubuk + sayfa içeriği.
+    (Layout Dialect bağımlılığı yok; Thymeleaf'in parametreli fragment'ı kullanılıyor.)
+
+    Kullanım (örnek: pages/home.html):
+        <html th:replace="~{layout/main :: layout(~{::title}, ~{::link}, ~{this :: pageContent}, ~{this :: pageExtras})}">
+
+    title   : sayfanın <title> etiketi
+    styles  : sayfaya özel <link> etiketleri (home.css sol menü için her zaman gerekli)
+    content : ana alanın içeriği (üst çubuğun altında)
+    extras  : </main> sonrasına eklenecekler (panel, script, toast). Yoksa ~{} gönderilir.
+-->
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title, styles, content, extras)">
+    <head th:replace="~{fragments/head :: head(${title}, ${styles})}"></head>
+
+    <!-- Yan panel (ilaç ekle) açıkken arka sayfa kaymasın -->
+    <body th:classappend="${showAddMedication} ? 'no-scroll'">
+        <main>
+            <!-- SOL: Kenar Çubuğu -->
+            <div th:replace="~{fragments/sidebar :: leftSidebar}"></div>
+
+            <!-- SAĞ: Ana Ekran -->
+            <div class="mainArea">
+                <!-- SAĞ: Üst çubuk -->
+                <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+                <!-- SAĞ: Sayfanın kendi içeriği -->
+                <th:block th:replace="${content}"></th:block>
+            </div>
+        </main>
+
+        <th:block th:replace="${extras}"></th:block>
+        <footer></footer>
+    </body>
+</html>

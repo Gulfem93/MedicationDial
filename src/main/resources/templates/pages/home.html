@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!--
+    Ana sayfa (Today). İskelet layout/main.html'den gelir:
+    head + sol menü + üst çubuk orada, burada sadece sayfaya özel kısımlar var.
+-->
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout(~{::title}, ~{::link}, ~{this :: pageContent}, ~{this :: pageExtras})}">
+<head>
+    <title>Home — Medication Dial</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/addMedication.css}">
+</head>
+<body>
+
+<th:block th:fragment="pageContent">
+    <!-- SAĞ: Üst satır -->
+    <div class="topRow">
+        <!-- Şu anki doz kartı -->
+        <article class="nowCard">
+            <div class="nowCard__dial">
+                <svg class="dial" viewBox="0 0 200 200" role="img" aria-label="Daily dial: 2 of 6 doses taken, now 11:00">
+                    <circle cx="100" cy="100" r="96" class="dial__face"/>
+                    <circle cx="100" cy="100" r="72" class="dial__track"/>
+                    <path d="M169.5 118.6 A72 72 0 0 1 162.4 136.0" class="dial__seg dial__seg--taken"/>
+                    <path d="M159.9 140.0 A72 72 0 0 1 136.0 162.4" class="dial__seg dial__seg--missed"/>
+                    <path d="M131.8 164.6 A72 72 0 0 1 100.0 172.0" class="dial__seg dial__seg--now"/>
+                    <line x1="100.0" y1="42.0" x2="100.0" y2="52.0" class="dial__tick dial__tick--major"/>
+                    <line x1="115.5" y1="42.0" x2="114.2" y2="46.9" class="dial__tick"/>
+                    <line x1="130.0" y1="48.0" x2="127.5" y2="52.4" class="dial__tick"/>
+                    <line x1="142.4" y1="57.6" x2="138.9" y2="61.1" class="dial__tick"/>
+                    <line x1="152.0" y1="70.0" x2="147.6" y2="72.5" class="dial__tick"/>
+                    <line x1="158.0" y1="84.5" x2="153.1" y2="85.8" class="dial__tick"/>
+                    <line x1="158.0" y1="100.0" x2="148.0" y2="100.0" class="dial__tick dial__tick--major"/>
+                    <line x1="158.0" y1="115.5" x2="153.1" y2="114.2" class="dial__tick"/>
+                    <line x1="152.0" y1="130.0" x2="147.6" y2="127.5" class="dial__tick"/>
+                    <line x1="142.4" y1="142.4" x2="138.9" y2="138.9" class="dial__tick"/>
+                    <line x1="130.0" y1="152.0" x2="127.5" y2="147.6" class="dial__tick"/>
+                    <line x1="115.5" y1="158.0" x2="114.2" y2="153.1" class="dial__tick"/>
+                    <line x1="100.0" y1="158.0" x2="100.0" y2="148.0" class="dial__tick dial__tick--major"/>
+                    <line x1="84.5" y1="158.0" x2="85.8" y2="153.1" class="dial__tick"/>
+                    <line x1="70.0" y1="152.0" x2="72.5" y2="147.6" class="dial__tick"/>
+                    <line x1="57.6" y1="142.4" x2="61.1" y2="138.9" class="dial__tick"/>
+                    <line x1="48.0" y1="130.0" x2="52.4" y2="127.5" class="dial__tick"/>
+                    <line x1="42.0" y1="115.5" x2="46.9" y2="114.2" class="dial__tick"/>
+                    <line x1="42.0" y1="100.0" x2="52.0" y2="100.0" class="dial__tick dial__tick--major"/>
+                    <line x1="42.0" y1="84.5" x2="46.9" y2="85.8" class="dial__tick"/>
+                    <line x1="48.0" y1="70.0" x2="52.4" y2="72.5" class="dial__tick"/>
+                    <line x1="57.6" y1="57.6" x2="61.1" y2="61.1" class="dial__tick"/>
+                    <line x1="70.0" y1="48.0" x2="72.5" y2="52.4" class="dial__tick"/>
+                    <line x1="84.5" y1="42.0" x2="85.8" y2="46.9" class="dial__tick"/>
+                    <line x1="113.5" y1="150.2" x2="119.7" y2="173.4" class="dial__hand"/>
+                    <circle cx="119.7" cy="173.4" r="4.5" class="dial__handDot"/>
+                </svg>
+                <div class="dial__center">
+                    <span class="dial__count">2/6</span>
+                    <span class="dial__caption">doses taken</span>
+                </div>
+            </div>
+
+            <div class="nowCard__info">
+                <span class="nowCard__badge">Now</span>
+                <span class="nowCard__time">11:00</span>
+                <span class="nowCard__name">Eye drops · 2 drops</span>
+                <span class="nowCard__window">Confirm window 10:00–12:00 · 1 h 45 min left</span>
+                <div class="nowCard__actions">
+                    <button type="button" class="btnTaken">Taken</button>
+                    <button type="button" class="btnSnooze">Snooze 15 min</button>
+                </div>
+            </div>
+        </article>
+
+        <div class="summaryCol">
+            <!-- Bugün kartı -->
+            <article class="statCard">
+                <div class="statCard__head">
+                    <span class="statCard__label">Today</span>
+                    <span class="statCard__meta">6 doses</span>
+                </div>
+                <div class="todayCount">
+                    <span class="todayCount__big">2</span>
+                    <span class="todayCount__small">/ 6 taken</span>
+                </div>
+                <div class="doseBar" aria-hidden="true">
+                    <span class="doseBar__seg is-taken"></span>
+                    <span class="doseBar__seg is-missed"></span>
+                    <span class="doseBar__seg is-now"></span>
+                    <span class="doseBar__seg"></span>
+                    <span class="doseBar__seg"></span>
+                    <span class="doseBar__seg"></span>
+                </div>
+            </article>
+
+            <!-- Haftalık uyum kartı -->
+            <article class="statCard">
+                <div class="statCard__head">
+                    <span class="statCard__label">Weekly adherence</span>
+                    <span class="pointsPill">+6 points</span>
+                </div>
+                <div class="weekly">
+                    <span class="weekly__percent">86%</span>
+                    <ul class="weekBars">
+                        <li class="weekBars__day"><span class="weekBars__track"><span class="weekBars__fill" style="--h:100%"></span></span>Mo</li>
+                        <li class="weekBars__day"><span class="weekBars__track"><span class="weekBars__fill" style="--h:80%"></span></span>Tu</li>
+                        <li class="weekBars__day is-today"><span class="weekBars__track"><span class="weekBars__fill" style="--h:35%"></span></span>We</li>
+                        <li class="weekBars__day"><span class="weekBars__track"></span>Th</li>
+                        <li class="weekBars__day"><span class="weekBars__track"></span>Fr</li>
+                        <li class="weekBars__day"><span class="weekBars__track"></span>Sa</li>
+                        <li class="weekBars__day"><span class="weekBars__track"></span>Su</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </div> 
+    <!-- /topRow -->
+
+    <!-- SAĞ: Alt satır -->
+    <div class="mainScreen_bottomLine">
+
+        <!-- Bugünün planı -->
+        <section class="planCard">
+            <div class="planCard__head">
+                <h2 class="cardTitle">Today's plan</h2>
+                <ul class="legend">
+                    <li class="legend__item legend__item--taken">Taken</li>
+                    <li class="legend__item legend__item--now">Now</li>
+                    <li class="legend__item legend__item--missed">Missed</li>
+                    <li class="legend__item legend__item--next">Up next</li>
+                </ul>
+            </div>
+            <ol class="planList">
+                <li class="planRow is-taken">
+                    <span class="planRow__time">07:30</span>
+                    <span class="planRow__dot" aria-hidden="true"></span>
+                    <div class="planRow__info">
+                        <div class="planRow__title">
+                            <span class="planRow__name">Stomach protector</span>
+                            <span class="statusPill statusPill--taken">Taken</span>
+                        </div>
+                        <span class="planRow__sub">1 capsule · empty stomach · taken 07:34</span>
+                    </div>
+                    <button type="button" class="planBtn planBtn--ghost">Undo</button>
+                </li>
+                <li class="planRow is-missed">
+                    <span class="planRow__time">09:00</span>
+                    <span class="planRow__dot" aria-hidden="true"></span>
+                    <div class="planRow__info">
+                        <div class="planRow__title">
+                            <span class="planRow__name">Blood pressure pill</span>
+                            <span class="statusPill statusPill--missed">Missed</span>
+                        </div>
+                        <span class="planRow__sub">1 tablet · window ended 10:00</span>
+                    </div>
+                    <button type="button" class="planBtn planBtn--outline">Took late</button>
+                </li>
+                <li class="planRow is-now">
+                    <span class="planRow__time">11:00</span>
+                    <span class="planRow__dot" aria-hidden="true"></span>
+                    <div class="planRow__info">
+                        <div class="planRow__title">
+                            <span class="planRow__name">Eye drops</span>
+                            <span class="statusPill statusPill--now">Now</span>
+                        </div>
+                        <span class="planRow__sub">2 drops · 10:00–12:00</span>
+                    </div>
+                    <button type="button" class="planBtn planBtn--primary">Taken</button>
+                </li>
+                <li class="planRow is-next">
+                    <span class="planRow__time">14:00</span>
+                    <span class="planRow__dot" aria-hidden="true"></span>
+                    <div class="planRow__info">
+                        <div class="planRow__title">
+                            <span class="planRow__name">Vitamin D</span>
+                            <span class="statusPill statusPill--next">Up next</span>
+                        </div>
+                        <span class="planRow__sub">1 drop · with lunch · 12:00–16:00</span>
+                    </div>
+                    <button type="button" class="planBtn planBtn--muted">Skip</button>
+                </li>
+                <li class="planRow is-next">
+                    <span class="planRow__time">17:00</span>
+                    <span class="planRow__dot" aria-hidden="true"></span>
+                    <div class="planRow__info">
+                        <div class="planRow__title">
+                            <span class="planRow__name">Eye drops</span>
+                            <span class="statusPill statusPill--next">Up next</span>
+                        </div>
+                        <span class="planRow__sub">2 drops · 16:00–18:00</span>
+                    </div>
+                    <button type="button" class="planBtn planBtn--muted">Skip</button>
+                </li>
+                <li class="planRow is-next">
+                    <span class="planRow__time">21:00</span>
+                    <span class="planRow__dot" aria-hidden="true"></span>
+                    <div class="planRow__info">
+                        <div class="planRow__title">
+                            <span class="planRow__name">Blood pressure pill</span>
+                            <span class="statusPill statusPill--next">Up next</span>
+                        </div>
+                        <span class="planRow__sub">1 tablet · 20:00–22:00</span>
+                    </div>
+                    <button type="button" class="planBtn planBtn--muted">Skip</button>
+                </li>
+            </ol>
+        </section>
+
+        <div class="sideCol">
+            <!-- Kaçırılan doz -->
+            <section class="missedCard" role="alert">
+                <div class="missedCard__head">
+                    <span class="missedCard__icon" aria-hidden="true">!</span>
+                    <span class="missedCard__title">Missed dose</span>
+                </div>
+                <p class="missedCard__text">Your 09:00 blood pressure dose wasn't taken within its window. Unless your doctor says otherwise, you can still mark it as taken late.</p>
+                <div class="missedCard__actions">
+                    <button type="button" class="pillBtn pillBtn--primary">Took late</button>
+                    <button type="button" class="pillBtn pillBtn--light">Skip</button>
+                </div>
+            </section>
+
+            <!-- İlaçlarım -->
+            <section th:replace="~{fragments/medication/list :: medicationList}"></section>
+        </div>
+    </div>
+</th:block>
+
+<th:block th:fragment="pageExtras">
+    <!-- "Yeni ilaç ekle" paneli: sadece /addMedications adresinde açık gelir -->
+    <th:block th:if="${showAddMedication}">
+        <th:block th:replace="~{fragments/medication/add-form :: addMedicationDrawer}"></th:block>
+        <script th:src="@{/js/addMedication.js}" defer></script>
+    </th:block>
+
+    <!-- İlaç kaydedildikten sonra kısa bildirim -->
+    <div class="toast" role="status" th:if="${param.medicationAdded}">İlaç eklendi.</div>
+</th:block>
+
+</body>
+</html>

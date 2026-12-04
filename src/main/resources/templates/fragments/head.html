@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<!--
+    Ortak <head>: meta etiketleri, font ve sayfaya özel CSS/JS linkleri.
+
+    Kullanım:
+        <head th:replace="~{fragments/head :: head(~{::title}, ~{::link})}">
+            <title>Login — Medication Dial</title>
+            <link rel="stylesheet" th:href="@{/css/login.css}">
+        </head>
+
+    title  : sayfanın <title> etiketi
+    styles : sayfaya özel <link>/<script> etiketleri (yoksa ~{} gönderilir)
+-->
+<head th:fragment="head(title, styles)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Medication Dial</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <th:block th:replace="${styles}"></th:block>
+</head>
+</html>

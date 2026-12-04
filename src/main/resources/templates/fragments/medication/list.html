@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<!--
+    "İlaçlarım" kartı. Şimdilik örnek veriyle; ileride controller'dan
+    gelen ilaç listesiyle (th:each) doldurulacak.
+-->
+<body>
+    <section class="medsCard" th:fragment="medicationList">
+        <div class="medsCard__head">
+            <h2 class="cardTitle">My medications</h2>
+            <a class="medsCard__all" th:href="@{/ilaclar}" href="#">All</a>
+        </div>
+        <ul class="medList">
+            <li class="medItem">
+                <span class="medItem__icon medItem__icon--teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+                <div class="medItem__text">
+                    <span class="medItem__name">Stomach protector</span>
+                    <span class="medItem__sub">07:30 · every day</span>
+                </div>
+            </li>
+            <li class="medItem">
+                <span class="medItem__icon medItem__icon--purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+                <div class="medItem__text">
+                    <span class="medItem__name">Blood pressure pill</span>
+                    <span class="medItem__sub">09:00, 21:00 · every day</span>
+                </div>
+            </li>
+            <li class="medItem">
+                <span class="medItem__icon medItem__icon--yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+                <div class="medItem__text">
+                    <span class="medItem__name">Vitamin D</span>
+                    <span class="medItem__sub">14:00 · Mon, Wed, Fri</span>
+                </div>
+            </li>
+            <li class="medItem">
+                <span class="medItem__icon medItem__icon--blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+                <div class="medItem__text">
+                    <span class="medItem__name">Eye drops</span>
+                    <span class="medItem__sub">11:00, 17:00 · every day</span>
+                </div>
+            </li>
+        </ul>
+    </section>
+</body>
+</html>

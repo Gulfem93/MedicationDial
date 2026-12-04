@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+    500 - Sunucu hatası.
+    Spring Boot, templates/error/ klasöründeki durum koduna uyan dosyayı otomatik kullanır.
+-->
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(~{::title}, ~{::link})}">
+    <title>Bir hata oluştu — Medication Dial</title>
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+</head>
+<body>
+    <main class="errorCard">
+        <div class="errorCard__logo">
+            <svg aria-hidden="true" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="40" fill="none" stroke="#155E6B" stroke-opacity=".25" stroke-width="10"/>
+                <circle cx="60" cy="60" r="40" fill="none" stroke="#FFC145" stroke-width="10"
+                        stroke-linecap="round" stroke-dasharray="88 252" transform="rotate(-90 60 60)"/>
+                <line x1="50" y1="68" x2="74" y2="54" stroke="#155E6B" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <span>Medication Dial</span>
+        </div>
+
+        <span class="errorCard__code">5<span>0</span>0</span>
+        <h1 class="errorCard__title">Bir şeyler ters gitti</h1>
+        <p class="errorCard__text">Sunucuda beklenmeyen bir hata oluştu. Birkaç saniye sonra tekrar dene; sorun sürerse bize haber ver.</p>
+
+        <div class="errorCard__actions">
+            <a class="errorBtn errorBtn--primary" th:href="@{/home}" href="/home">Ana sayfaya dön</a>
+            <a class="errorBtn errorBtn--ghost" href="javascript:location.reload()">Tekrar dene</a>
+        </div>
+    </main>
+</body>
+</html>
