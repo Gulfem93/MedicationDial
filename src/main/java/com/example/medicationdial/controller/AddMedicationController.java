@@ -41,13 +41,13 @@ public class AddMedicationController {
     }
 
     @GetMapping("/addMedications")
-    public String getAddMedications(Model model) {
+    public String getAddMedications(Model model, Principal principal) {
         MedicationData medication = new MedicationData();
         // Formda örnek olarak iki saat hazır gelsin (silinebilir)
         medication.getDoseTimes().addAll(List.of(LocalTime.of(9, 0), LocalTime.of(21, 0)));
 
         model.addAttribute("medication", medication);
-        return openDrawer(model);
+        return openDrawer(model, principal);
     }
 
     @PostMapping("/addMedications")
@@ -58,7 +58,7 @@ public class AddMedicationController {
 
         if (bindingResult.hasErrors()) {
             // Paneli hatalarla birlikte tekrar aç; girilen değerler kaybolmasın
-            return openDrawer(model);
+            return openDrawer(model, principal);
         }
 
         medicationService.create(medication, principal.getName());
@@ -66,8 +66,10 @@ public class AddMedicationController {
     }
 
     /** pages/home.html'i panel açık şekilde gösterir. */
-    private String openDrawer(Model model) {
+    private String openDrawer(Model model, Principal principal) {
         model.addAttribute("activePage", "today");
+        // Panelin arkasındaki "bugünün planı" listesi boş görünmesin
+        model.addAttribute("plan", medicationService.getTodayPlan(principal.getName()));
         model.addAttribute("showAddMedication", true);
 
         // Formdaki seçenekler

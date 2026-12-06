@@ -1,13 +1,19 @@
 package com.example.medicationdial.services;
 
+import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.medicationdial.data.MedicationData;
+import com.example.medicationdial.data.TodayDose;
 import com.example.medicationdial.enums.ScheduleType;
 import com.example.medicationdial.models.MedicationModels;
 import com.example.medicationdial.models.UserModels;
@@ -63,5 +69,45 @@ public class MedicationService {
         }
 
         return medicationRepository.save(medication);
+    }
+
+    /**
+     * Kullanıcının bugün alması gereken dozlar, saate göre sıralı.
+     * "Gerektiğinde" ilaçlarının sabit saati olmadığı için listede yer almaz.
+     */
+    @Transactional(readOnly = true)
+    public List<TodayDose> getTodayPlan(String userEmail) {
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Istanbul"));
+        List<TodayDose> plan = new ArrayList<>();
+
+        for (MedicationModels m : medicationRepository.findByUser_UserEmail(userEmail)) {
+            boolean takenToday = switch (m.getScheduleType()) {
+                case EVERY_DAY -> true;
+                case SPECIFIC_DAYS -> m.getDays().contains(today.getDayOfWeek());
+                case AS_NEEDED -> false;
+            };
+            if (!takenToday) {
+                continue;
+            }
+            for (LocalTime time : m.getDoseTimes()) {
+                plan.add(new TodayDose(time, m.getMedicationName(), describe(m, time)));
+            }
+        }
+
+        plan.sort(Comparator.comparing(TodayDose::time));
+        return plan;
+    }
+
+    /** Örn. "1 tablet · empty stomach · 10:00–12:00" */
+    private String describe(MedicationModels m, LocalTime time) {
+        List<String> parts = new ArrayList<>();
+        parts.add(m.getDoseAmount() + " " + m.getMedicationForm().getLabelEn().toLowerCase(Locale.ENGLISH));
+        if (m.getIntakeTiming() != null) {
+            parts.add(m.getIntakeTiming().getLabelEn().toLowerCase(Locale.ENGLISH));
+        }
+        // Onay aralığı dozun ortada olduğu toplam pencere: 2 saat -> 11:00 için 10:00–12:00
+        long halfMinutes = m.getConfirmWindowHours() * 30L;
+        parts.add(time.minusMinutes(halfMinutes) + "–" + time.plusMinutes(halfMinutes));
+        return String.join(" · ", parts);
     }
 }

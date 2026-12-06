@@ -129,77 +129,21 @@
                 </ul>
             </div>
             <ol class="planList">
-                <li class="planRow is-taken">
-                    <span class="planRow__time">07:30</span>
+                <li class="planRow" th:each="row : ${plan}">
+                    <span class="planRow__time" th:text="${#temporals.format(row.time, 'HH:mm')}">07:30</span>
                     <span class="planRow__dot" aria-hidden="true"></span>
                     <div class="planRow__info">
                         <div class="planRow__title">
-                            <span class="planRow__name">Stomach protector</span>
-                            <span class="statusPill statusPill--taken">Taken</span>
+                            <span class="planRow__name" th:text="${row.name}">Stomach protector</span>
+                            <span class="statusPill">Pending</span>
                         </div>
-                        <span class="planRow__sub">1 capsule · empty stomach · taken 07:34</span>
+                        <span class="planRow__sub" th:text="${row.sub}">1 capsule · empty stomach</span>
                     </div>
-                    <button type="button" class="planBtn planBtn--ghost">Undo</button>
+                    <button type="button" class="planBtn">Taken</button>
                 </li>
-                <li class="planRow is-missed">
-                    <span class="planRow__time">09:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Blood pressure pill</span>
-                            <span class="statusPill statusPill--missed">Missed</span>
-                        </div>
-                        <span class="planRow__sub">1 tablet · window ended 10:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--outline">Took late</button>
-                </li>
-                <li class="planRow is-now">
-                    <span class="planRow__time">11:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Eye drops</span>
-                            <span class="statusPill statusPill--now">Now</span>
-                        </div>
-                        <span class="planRow__sub">2 drops · 10:00–12:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--primary">Taken</button>
-                </li>
-                <li class="planRow is-next">
-                    <span class="planRow__time">14:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Vitamin D</span>
-                            <span class="statusPill statusPill--next">Up next</span>
-                        </div>
-                        <span class="planRow__sub">1 drop · with lunch · 12:00–16:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--muted">Skip</button>
-                </li>
-                <li class="planRow is-next">
-                    <span class="planRow__time">17:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Eye drops</span>
-                            <span class="statusPill statusPill--next">Up next</span>
-                        </div>
-                        <span class="planRow__sub">2 drops · 16:00–18:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--muted">Skip</button>
-                </li>
-                <li class="planRow is-next">
-                    <span class="planRow__time">21:00</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
-                    <div class="planRow__info">
-                        <div class="planRow__title">
-                            <span class="planRow__name">Blood pressure pill</span>
-                            <span class="statusPill statusPill--next">Up next</span>
-                        </div>
-                        <span class="planRow__sub">1 tablet · 20:00–22:00</span>
-                    </div>
-                    <button type="button" class="planBtn planBtn--muted">Skip</button>
+
+                <li class="planRow planRow--empty" th:if="${#lists.isEmpty(plan)}">
+                    <span class="planRow__sub">No medications yet. Add one from "Add new medication".</span>
                 </li>
             </ol>
         </section>
