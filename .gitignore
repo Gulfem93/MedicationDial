@@ -40,4 +40,6 @@ out/
 target/
 
 ### Local config ###
+
+### Local config ###
 src/main/resources/*-dev.yml
