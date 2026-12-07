@@ -252,7 +252,7 @@ main {
   gap: 6px;
   padding: 0;
   width: 100%;      /* W: Fill */
-  height: 80px; 
+  min-height: 80px; /* hata mesajı çıkınca kutu uzasın */
 }
 
 .form_rightUserNameTitle{
@@ -294,7 +294,7 @@ main {
   gap: 6px;
   padding: 0;
   width: 100%;      /* W: Fill */
-  height: 80px; 
+  min-height: 80px; /* hata mesajı çıkınca kutu uzasın */
 }
 
 .form_rightEmailTitle{
@@ -334,7 +334,7 @@ main {
   align-items: flex-start;
   gap: 6px;
   width: 100%;
-  height: 80px;
+  min-height: 80px; /* hata mesajı çıkınca kutu uzasın */
 }
 
 .form_rightPasswordTitle {
@@ -408,7 +408,7 @@ main {
     align-items: flex-start;
     gap: 6px;
     width: 100%;
-    height: 80px;
+    min-height: 80px; /* hata mesajı çıkınca kutu uzasın */
 }
 
 .form_rightRePasswordTitle {
@@ -625,4 +625,30 @@ main {
 .form_redirect a:hover,
 .form_redirect a:focus-visible {
   text-decoration: underline;
+}
+/* Hata ve bilgi mesajları (login.css bu sayfada yüklenmediği için burada da tanımlı) */
+.form_error,
+.form_success {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+}
+.form_error {
+  background: #FDECEA;
+  color: #B3261E;
+}
+/* Boş th:errors span'ı yer kaplamasın */
+.form_error:empty {
+  display: none;
+}
+.form_success {
+  background: #E6F4F1;
+  color: #0E5E6F;
+}
+.form_error p,
+.form_success p {
+  margin: 0;
 }

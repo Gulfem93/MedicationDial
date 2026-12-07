@@ -117,9 +117,11 @@
                 <div class="form_rightRePassword">
                     <label for="passwordRepeat" class="form_rightRePasswordTitle">Repeat Password</label>
                     <div class="form_reRightInputBox">
-                        <input type="password" id="passwordRepeat" placeholder="••••••••">
+                        <input type="password" th:field="*{reuserpassword}" id="passwordRepeat" placeholder="••••••••">
                         <button type="button" class="form_reRightShowBtn">Show</button>
                     </div>
+                    <span class="form_error" th:errors="*{reuserpassword}"></span>
+                    <span class="form_error" th:errors="*{passwordsMatch}"></span>
                 </div>
 
                 <div class="form_rightOptions">

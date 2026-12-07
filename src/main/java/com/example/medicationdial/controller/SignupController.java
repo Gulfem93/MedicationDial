@@ -1,5 +1,7 @@
 package com.example.medicationdial.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ui.Model;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -15,6 +17,8 @@ import jakarta.validation.Valid;
 
 @Controller
 public class SignupController {
+    private static final Logger log = LoggerFactory.getLogger(SignupController.class);
+
     private final UserService userService;
 
     public SignupController(UserService userService) {
@@ -40,8 +44,10 @@ public class SignupController {
             bindingResult.reject("signup", e.getMessage());
             return "auth/signup";
         } catch (DataIntegrityViolationException e) {
-            // Aynı anda iki kayıt gelirse (yarış durumu) buraya düşer
-            bindingResult.reject("signup", "Bu e-posta zaten kayıtlı");
+            // Veritabanı kaydı reddetti. Aynı anda iki kayıt (yarış durumu) olabilir ama
+            // tablo yapısındaki bir sorun da olabilir: nedenini log'a yaz, tahmin etme.
+            log.warn("Kayıt veritabanına yazılamadı: {}", e.getMostSpecificCause().getMessage());
+            bindingResult.reject("signup", "Kayıt yapılamadı, lütfen tekrar deneyin");
             return "auth/signup";
         }
 
