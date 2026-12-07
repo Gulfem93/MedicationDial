@@ -53,21 +53,39 @@
                     <circle cx="119.7" cy="173.4" r="4.5" class="dial__handDot"/>
                 </svg>
                 <div class="dial__center">
-                    <span class="dial__count">2/6</span>
-                    <span class="dial__caption">doses taken</span>
+                    <!-- İçilen doz / bugünkü toplam doz -->
+                    <span class="dial__count"
+                          th:text="|${#lists.size(plan.?[status.name() == 'TAKEN'])}/${#lists.size(plan)}|">2/6</span>
+                    <span class="dial__caption">doz içildi</span>
                 </div>
             </div>
 
-            <div class="nowCard__info">
-                <span class="nowCard__badge">Now</span>
-                <span class="nowCard__time">11:00</span>
-                <span class="nowCard__name">Eye drops · 2 drops</span>
-                <span class="nowCard__window">Confirm window 10:00–12:00 · 1 h 45 min left</span>
-                <div class="nowCard__actions">
-                    <button type="button" class="btnTaken">Taken</button>
-                    <button type="button" class="btnSnooze">Snooze 15 min</button>
-                </div>
+        <!-- currentDose: onay aralığı şu an açık olan doz, yoksa bugün sıradaki doz
+             (MedicationService.currentDose). Örn. saat 11:00'de "Göz damlası" kayıtlıysa o gösterilir.
+             data-window-* değerlerini js/clock.js okur ve "kalan süre"yi her dakika günceller. -->
+        <div class="nowCard__info" th:if="${currentDose != null}"
+            th:attr="data-window-start=${#temporals.format(currentDose.windowStart, 'HH:mm')},
+                     data-window-end=${#temporals.format(currentDose.windowEnd, 'HH:mm')}">
+            <span class="nowCard__badge" th:text="${currentDose.status.label}">Now</span>
+            <!-- Şimdiki saat: sunucu ilk değeri yazar, js/clock.js her dakika günceller -->
+            <time class="nowCard__time" data-live-clock
+                  th:text="${nowTime != null} ? ${#temporals.format(nowTime, 'HH:mm')} : '--:--'">11:00</time>
+            <span class="nowCard__name"
+                th:text="|${currentDose.medicationName} · ${currentDose.doseLabel}|">Göz damlası · 2 damla</span>
+            <span class="nowCard__window"
+                th:text="|Onay aralığı ${#temporals.format(currentDose.windowStart, 'HH:mm')}–${#temporals.format(currentDose.windowEnd, 'HH:mm')}|">Onay aralığı 10:00–12:00</span>
+            <div class="nowCard__actions">
+                <button type="button" class="btnTaken">İçtim</button>
+                <button type="button" class="btnSnooze">15 dk ertele</button>
             </div>
+        </div>
+        <!-- Bugün için açık ya da sıradaki doz yok -->
+        <div class="nowCard__info" th:if="${currentDose == null}">
+            <span class="nowCard__badge">Bugün</span>
+            <time class="nowCard__time" data-live-clock
+                  th:text="${nowTime != null} ? ${#temporals.format(nowTime, 'HH:mm')} : '--:--'">11:00</time>
+            <span class="nowCard__name">Bugün için başka doz yok</span>
+        </div>
         </article>
 
         <div class="summaryCol">
@@ -129,13 +147,16 @@
                 </ul>
             </div>
             <ol class="planList">
-                <li class="planRow" th:each="row : ${plan}">
-                    <span class="planRow__time" th:text="${#temporals.format(row.time, 'HH:mm')}">07:30</span>
-                    <span class="planRow__dot" aria-hidden="true"></span>
+                <li class="planRow" th:each="row : ${plan}" th:classappend="|is-${row.status.cssClass}|">
+                    <span class="planRow__time" th:text="${#temporals.format(row.doseTime, 'HH:mm')}">07:30</span>
+                    <span class="planRow__dot" aria-hidden="true">
+                        
+                    </span>
                     <div class="planRow__info">
                         <div class="planRow__title">
-                            <span class="planRow__name" th:text="${row.name}">Stomach protector</span>
-                            <span class="statusPill">Pending</span>
+                            <span class="planRow__name" th:text="${row.medicationName}">Stomach protector</span>
+                            <span class="statusPill" th:classappend="|statusPill--${row.status.cssClass}|"
+                                th:text="${row.status.label}">Pending</span>
                         </div>
                         <span class="planRow__sub" th:text="${row.sub}">1 capsule · empty stomach</span>
                     </div>
@@ -174,6 +195,8 @@
         <th:block th:replace="~{fragments/medication/add-form :: addMedicationDrawer}"></th:block>
         <script th:src="@{/js/addMedication.js}" defer></script>
     </th:block>
+
+    <script th:src="@{/js/clock.js}" defer></script>
 
     <!-- İlaç kaydedildikten sonra kısa bildirim -->
     <div class="toast" role="status" th:if="${param.medicationAdded}">İlaç eklendi.</div>

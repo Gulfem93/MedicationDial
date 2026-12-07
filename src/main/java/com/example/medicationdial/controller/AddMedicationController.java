@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.example.medicationdial.data.DosePlanData;
 import com.example.medicationdial.data.MedicationData;
 import com.example.medicationdial.enums.IntakeTiming;
 import com.example.medicationdial.enums.MedicationColor;
@@ -26,8 +27,8 @@ import com.example.medicationdial.services.MedicationService;
 import jakarta.validation.Valid;
 
 /**
- * "Yeni ilaç ekle" paneli. Panel ayrı bir sayfa değil: pages/home.html'in üstünde
- * sağdan açılır (templates/fragments/medication/add-form.html).
+ * "Yeni ilaç ekle" paneli. Panel ayrı bir sayfa değil: pages/home.html'in
+ * üstünde sağdan açılır (templates/fragments/medication/add-form.html).
  */
 @Controller
 public class AddMedicationController {
@@ -67,9 +68,21 @@ public class AddMedicationController {
 
     /** pages/home.html'i panel açık şekilde gösterir. */
     private String openDrawer(Model model, Principal principal) {
+        String username = principal.getName();
+
         model.addAttribute("activePage", "today");
-        // Panelin arkasındaki "bugünün planı" listesi boş görünmesin
-        model.addAttribute("plan", medicationService.getTodayPlan(principal.getName()));
+        // Şu anki doz kartındaki büyük saat (js/clock.js sayfa açıkken günceller)
+        model.addAttribute("nowTime", medicationService.now());
+
+        // Panelin arkasındaki "bugünün planı" listesi boş görünmesin.
+        // Doz durumları (İçildi/Şimdi/Kaçırıldı/Sırada) serviste hesaplanır;
+        // böylece HomeController da aynı sonucu alır.
+        List<DosePlanData> plan = medicationService.getTodayPlan(username);
+        model.addAttribute("plan", plan);
+        // "Now" kartı aynı sayfada (pages/home.html) olduğu için onun verileri de gerekli
+        model.addAttribute("currentDose", medicationService.currentDose(plan).orElse(null));
+        model.addAttribute("nowTime", medicationService.now());
+        model.addAttribute("listMedication", medicationService.getMedicationList(username));
         model.addAttribute("showAddMedication", true);
 
         // Formdaki seçenekler
