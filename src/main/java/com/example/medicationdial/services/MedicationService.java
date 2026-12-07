@@ -157,14 +157,14 @@ public class MedicationService {
     /**
      * planRow alt satırı, duruma göre:
      * Sırada / Şimdi : "2 damla · 10:00–12:00"
-     * İçildi         : "1 kapsül · aç karnına · 07:34'te içildi"
-     * Kaçırıldı      : "1 tablet · aralık 10:00'da bitti"
+     * İçildi         : "1 capsule · empty stomach · taken at 07:34"
+     * Kaçırıldı      : "1 tablet · window ended at 10:00"
      */
     private String describe(MedicationModels m, LocalTime time, DoseStatus status, LocalTime takenAt) {
         List<String> parts = new ArrayList<>();
         parts.add(doseLabel(m));
         if (m.getIntakeTiming() != null) {
-            parts.add(m.getIntakeTiming().getLabelTr().toLowerCase(TR));
+            parts.add(m.getIntakeTiming().getLabelEn().toLowerCase(Locale.ENGLISH));
         }
 
         int window = m.getConfirmWindowHours() == null ? 0 : m.getConfirmWindowHours();
@@ -172,18 +172,23 @@ public class MedicationService {
         LocalTime end = windowEnd(time, window);
 
         switch (status) {
-            case TAKEN -> parts.add(withLocative(takenAt) + " içildi");
-            case MISSED -> parts.add("aralık " + withLocative(end) + " bitti");
+            case TAKEN -> parts.add("taken at " + takenAt.withSecond(0).withNano(0));
+            case MISSED -> parts.add("window ended at " + end);
             default -> parts.add(start + "–" + end);
         }
         return String.join(" · ", parts);
     }
 
-    private static final Locale TR = Locale.forLanguageTag("tr");
-
-    /** Örn. "2 damla", "1 tablet" */
+    /** Örn. "2 drops", "1 tablet", "2 tablets" */
     private String doseLabel(MedicationModels m) {
-        return m.getDoseAmount() + " " + m.getMedicationForm().getLabelTr().toLowerCase(TR);
+        int amount = m.getDoseAmount() == null ? 0 : m.getDoseAmount();
+        String form = switch (m.getMedicationForm()) {
+            case TABLET -> amount == 1 ? "tablet" : "tablets";
+            case CAPSULE -> amount == 1 ? "capsule" : "capsules";
+            case DROPS -> amount == 1 ? "drop" : "drops";
+            default -> m.getMedicationForm().getLabelEn().toLowerCase(Locale.ENGLISH); // syrup, cream
+        };
+        return amount + " " + form;
     }
 
     /*
@@ -199,23 +204,5 @@ public class MedicationService {
     private static LocalTime windowEnd(LocalTime time, int windowHours) {
         int minutes = time.toSecondOfDay() / 60 + windowHours * 30;
         return minutes >= 24 * 60 ? LocalTime.of(23, 59) : LocalTime.of(minutes / 60, minutes % 60);
-    }
-
-    /** Saate Türkçe bulunma eki ekler: 10:00'da, 12:00'de, 07:34'te, 09:40'ta */
-    private static String withLocative(LocalTime t) {
-        String hhmm = t.withSecond(0).withNano(0).toString();
-        // Okunuşta son söylenen sayı: dakika 0 ise saat, değilse dakika
-        int n = t.getMinute() == 0 ? t.getHour() : t.getMinute();
-        String suffix;
-        if (n == 0) {
-            suffix = "da"; // sıfır
-        } else if (n % 10 != 0) {
-            // bir iki üç dört beş altı yedi sekiz dokuz
-            suffix = new String[] { "", "de", "de", "te", "te", "te", "da", "de", "de", "da" }[n % 10];
-        } else {
-            // on yirmi otuz kırk elli
-            suffix = new String[] { "", "da", "de", "da", "ta", "de" }[n / 10];
-        }
-        return hhmm + "'" + suffix;
     }
 }

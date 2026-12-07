@@ -9,10 +9,10 @@ import java.time.LocalTime;
 public enum DoseStatus {
     // rozet yazısı, CSS sınıfı (home.css: planRow.is-*, statusPill--*),
     // satır butonu yazısı, buton stili (home.css: planBtn--*)
-    TAKEN("İçildi", "taken", "Geri al", "ghost"),
-    NOW("Şimdi", "now", "İçtim", "primary"),
-    MISSED("Kaçırıldı", "missed", "Geç içtim", "outline"),
-    UPCOMING("Sırada", "next", "Atla", "muted");
+    TAKEN("Taken", "taken", "Undo", "ghost"),
+    NOW("Now", "now", "Taken", "primary"),
+    MISSED("Missed", "missed", "Took late", "outline"),
+    UPCOMING("Up next", "next", "Skip", "muted");
 
     private final String label;
     private final String cssClass;
