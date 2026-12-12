@@ -27,7 +27,7 @@ main {
     gap: 28px;
     justify-content: flex-start;
     align-items: flex-start;
-    padding: 20px 28px;
+    padding: 28px 20px;
     background-color: #ffffff;
 }
 
@@ -93,8 +93,8 @@ main {
 }
 
 .menu__item.is-active {
-    background: #DCEEF0;
-    color: #155E6B;
+    background: #D8ECEF;
+    color: #0E5E6F;
 }
 
 .menu__icon {
@@ -273,7 +273,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding: 36px 44px;
+    padding: 36px 32px 36px 44px;
 
 }
 /* SAĞ: main üst başlık */
@@ -352,7 +352,7 @@ main {
     align-items: center;
     border: 2px solid #EEF4F4;   /* arka plan rengiyle ayırma halkası */
     border-radius: 99px;
-    background-color: #D13C32;
+    background-color: #C1342B;
     color: #ffffff;
     font-family: 'Manrope', sans-serif;
     font-size: 11px;
@@ -376,7 +376,7 @@ main {
 /* ===== SAĞ: Üst satır ===== */
 .topRow {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;   /* solda büyük kart, sağda özet sütunu */
+    grid-template-columns: minmax(0, 1fr) 320px;   /* solda büyük kart, sağda özet sütunu */
     gap: 20px;
 }
 
@@ -384,29 +384,31 @@ main {
 .nowCard {
     display: flex;
     align-items: center;
-    gap: 32px;
-    padding: 28px 32px;
+    gap: 38px;
+    padding: 30px 36px;
     border-radius: 24px;
-    background-color: #155E6B;
+    background-color: #0E5E6F;
     color: #ffffff;
+    min-height: 298px;
 }
 
 .nowCard__dial {
     position: relative;       /* ortadaki yazı kadranın üstüne otursun */
-    flex: 0 0 200px;
-    width: 200px;
-    height: 200px;
+    flex: 0 0 230px;
+    width: 230px;
+    height: 230px;
 }
 
 .dial { width: 100%; height: 100%; display: block; }
-.dial__face   { fill: rgba(255, 255, 255, .06); }
-.dial__track  { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 12; }
-.dial__seg    { fill: none; stroke-width: 12; stroke-linecap: round; }
-.dial__seg--taken  { stroke: #A8DDE3; }
-.dial__seg--missed { stroke: #F2735F; }
-.dial__seg--now    { stroke: #FFC145; }
-.dial__tick        { stroke: rgba(255, 255, 255, .45); stroke-width: 1.5; stroke-linecap: round; }
-.dial__tick--major { stroke: #ffffff; stroke-width: 2; }
+.dial__face   { fill: rgba(255, 255, 255, .07); }
+.dial__track  { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: 14; }
+.dial__seg    { fill: none; stroke-width: 14; stroke-linecap: round; }
+.dial__seg--taken  { stroke: #9CD3DD; }
+.dial__seg--missed { stroke: #FF7B6F; }
+.dial__seg--now    { stroke: #FFC04D; }
+.dial__seg--next   { stroke: rgba(255, 255, 255, .32); }
+.dial__tick        { stroke: rgba(255, 255, 255, .25); stroke-width: 1.5; stroke-linecap: round; }
+.dial__tick--major { stroke: rgba(255, 255, 255, .75); stroke-width: 2; }
 .dial__hand        { stroke: #ffffff; stroke-width: 3; stroke-linecap: round; }
 .dial__handDot     { fill: #ffffff; }
 
@@ -421,33 +423,34 @@ main {
 }
 
 .dial__count   { font-size: 28px; font-weight: 800; }
-.dial__caption { font-size: 11px; font-weight: 600; opacity: .8; }
+.dial__caption { font-size: 12px; font-weight: 600; opacity: .8; }
 
 .nowCard__info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 8px;
+    min-width: 0;
 }
 
 .nowCard__badge {
     padding: 2px 10px;
     border-radius: 99px;
-    background-color: #F5A623;
-    color: #3B2A00;
+    background-color: #D98C00;
+    color: #10262B;
     font-size: 12px;
     font-weight: 800;
 }
 
 .nowCard__time {
-    font-size: 56px;
+    font-size: 58px;
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: 1px;
 }
 
-.nowCard__name   { font-size: 20px; font-weight: 800; }
-.nowCard__window { font-size: 13px; font-weight: 500; opacity: .8; }
+.nowCard__name   { font-size: 22px; font-weight: 800; }
+.nowCard__window { font-size: 15px; font-weight: 500; opacity: .8; }
 
 .nowCard__actions {
     display: flex;
@@ -457,7 +460,7 @@ main {
 
 .btnTaken,
 .btnSnooze {
-    height: 40px;
+    height: 44px;
     padding: 0 22px;
     border-radius: 999px;
     font-family: 'Manrope', sans-serif;
@@ -467,7 +470,7 @@ main {
 }
 
 .btnTaken {
-    min-width: 120px;
+    min-width: 142px;
     border: none;
     background-color: #ffffff;
     color: #10262B;
@@ -483,7 +486,7 @@ main {
 .summaryCol {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
 }
 
 .statCard {
@@ -492,7 +495,7 @@ main {
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
-    padding: 18px 20px;
+    padding: 20px 22px;
     border-radius: 20px;
     background-color: #ffffff;
 }
@@ -511,25 +514,25 @@ main {
 }
 
 .todayCount { display: flex; align-items: baseline; gap: 6px; }
-.todayCount__big   { font-size: 34px; font-weight: 800; line-height: 1; color: #10262B; }
-.todayCount__small { font-size: 15px; font-weight: 600; color: #3D5357; }
+.todayCount__big   { font-size: 38px; font-weight: 800; line-height: 1; color: #10262B; }
+.todayCount__small { font-size: 16px; font-weight: 600; color: #3D5357; }
 
 .doseBar { display: flex; gap: 6px; }
 .doseBar__seg {
     flex: 1;
-    height: 6px;
+    height: 8px;
     border-radius: 99px;
     background-color: #D8E4E5;
 }
-.doseBar__seg.is-taken  { background-color: #155E6B; }
-.doseBar__seg.is-missed { background-color: #C83A30; }
-.doseBar__seg.is-now    { background-color: #E0900B; }
+.doseBar__seg.is-taken  { background-color: #0E5E6F; }
+.doseBar__seg.is-missed { background-color: #C1342B; }
+.doseBar__seg.is-now    { background-color: #D98C00; }
 
 .pointsPill {
     padding: 2px 10px;
     border-radius: 99px;
-    background-color: #DCEEF0;
-    color: #155E6B;
+    background-color: #D8ECEF;
+    color: #0E5E6F;
     font-size: 12px;
     font-weight: 800;
 }
@@ -542,10 +545,11 @@ main {
 }
 
 .weekly__percent {
-    font-size: 38px;
+    font-size: 40px;
     font-weight: 800;
     line-height: 1;
     color: #10262B;
+    letter-spacing: -1px;
 }
 
 .weekBars {
@@ -571,7 +575,7 @@ main {
 .weekBars__track {
     position: relative;
     width: 14px;
-    height: 54px;
+    height: 46px;
     overflow: hidden;
     border-radius: 99px;
     background-color: #EEF4F4;
@@ -584,29 +588,29 @@ main {
     bottom: 0;                /* dolgu alttan yukarı büyür */
     height: var(--h);
     border-radius: 99px;
-    background-color: #155E6B;
+    background-color: #0E5E6F;
 }
 
-.weekBars__day.is-today .weekBars__fill { background-color: #E0900B; }
+.weekBars__day.is-today .weekBars__fill { background-color: #D98C00; }
 
 /* ===== SAĞ: Alt satır ===== */
 .mainScreen_bottomLine {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;   /* üst satırla aynı sütunlar → kartlar hizalı */
+    grid-template-columns: minmax(0, 1fr) 320px;   /* üst satırla aynı sütunlar → kartlar hizalı */
     gap: 20px;
     align-items: start;
 }
 
 .cardTitle {
     margin: 0;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
     color: #10262B;
 }
 
 /* --- Bugünün planı --- */
 .planCard {
-    padding: 22px 20px 12px;
+    padding: 24px 24px 18px;
     border-radius: 24px;
     background-color: #ffffff;
 }
@@ -615,7 +619,7 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 0 10px 0;
+    padding: 0 0 12px;
 }
 
 .legend {
@@ -630,7 +634,7 @@ main {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: #3D5357;
 }
@@ -642,9 +646,9 @@ main {
     border-radius: 99px;
 }
 
-.legend__item--taken::before  { background-color: #155E6B; }
-.legend__item--now::before    { background-color: #E0900B; }
-.legend__item--missed::before { background-color: #C83A30; }
+.legend__item--taken::before  { background-color: #0E5E6F; }
+.legend__item--now::before    { background-color: #D98C00; }
+.legend__item--missed::before { background-color: #C1342B; }
 .legend__item--next::before   { background-color: #B9C8CA; }
 
 .planList {
@@ -656,12 +660,12 @@ main {
 /* Her satır: saat | nokta | bilgi | buton */
 .planRow {
     display: grid;
-    grid-template-columns: 64px 24px minmax(0, 1fr) 96px;
+    grid-template-columns: 64px 20px minmax(0, 1fr) 122px;
     align-items: center;
-    gap: 8px;
-    min-height: 66px;
+    gap: 14px;
+    min-height: 74px;
     padding: 8px 12px;
-    border-top: 1px solid #E6EEEF;
+    border-top: 1px solid #E3ECEC;
 }
 
 .planRow:first-child { border-top: none; }
@@ -674,85 +678,85 @@ main {
 
 .planRow__dot {
     justify-self: center;
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     border-radius: 99px;
     background-color: #B9C8CA;
 }
 
 .planRow__info  { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .planRow__title { display: flex; align-items: center; gap: 8px; }
-.planRow__name  { font-size: 15px; font-weight: 800; color: #10262B; }
-.planRow__sub   { font-size: 12px; font-weight: 500; color: #587074; }
+.planRow__name  { font-size: 16px; font-weight: 800; color: #10262B; }
+.planRow__sub   { font-size: 13px; font-weight: 500; color: #587074; }
 
 /* Satır durumları */
-.planRow.is-taken .planRow__dot  { background-color: #155E6B; }
+.planRow.is-taken .planRow__dot  { background-color: #0E5E6F; }
 .planRow.is-taken .planRow__name { color: #587074; }
 
-.planRow.is-missed .planRow__time { color: #C83A30; }
-.planRow.is-missed .planRow__dot  { background-color: #C83A30; }
+.planRow.is-missed .planRow__time { color: #C1342B; }
+.planRow.is-missed .planRow__dot  { background-color: #C1342B; }
 
-.planRow.is-now {
-    margin: 4px 0;
-    border-top-color: transparent;
+/* Vurgu satırın içine 4px boşlukla oturur, ayırıcı çizgiler görünür kalır */
+.planRow.is-now { position: relative; isolation: isolate; }
+.planRow.is-now::before {
+    content: "";
+    position: absolute;
+    inset: 4px 0;
+    z-index: -1;
     border-radius: 14px;
     background-color: #FFF1D6;
 }
-.planRow.is-now + .planRow { border-top-color: transparent; }   /* vurgulu satırın altında çizgi olmasın */
 .planRow.is-now .planRow__dot {
-    width: 20px;
-    height: 20px;
-    border: 5px solid #F5A623;
-    background-color: #ffffff;
-    box-shadow: inset 0 0 0 2px #F5A623;
+    background-color: #D98C00;
+    box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #EBBB62;
 }
 
 .planRow.is-next .planRow__time { color: #587074; }
 
 /* Durum rozetleri */
 .statusPill {
-    padding: 1px 8px;
+    padding: 2px 10px;
     border-radius: 99px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
 }
-.statusPill--taken  { background-color: #155E6B; color: #ffffff; }
-.statusPill--missed { background-color: #C83A30; color: #ffffff; }
-.statusPill--now    { background-color: #F5A623; color: #3B2A00; }
-.statusPill--next   { background-color: #E3ECEC; color: #3D5357; }
+.statusPill--taken  { background-color: #0E5E6F; color: #ffffff; }
+.statusPill--missed { background-color: #C1342B; color: #ffffff; }
+.statusPill--now    { background-color: #D98C00; color: #10262B; }
+.statusPill--next   { background-color: #D8E4E5; color: #10262B; }
 
 /* Satır butonları */
 .planBtn {
     justify-self: end;
-    width: 96px;
-    height: 36px;
+    width: 122px;
+    height: 44px;
     border-radius: 999px;
     font-family: 'Manrope', sans-serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
 }
 .planBtn--ghost   { border: none; background: transparent; color: #3D5357; }
-.planBtn--muted   { border: none; background: transparent; color: #8A9EA1; }
+.planBtn--muted   { border: none; background: transparent; color: #587074; }
 .planBtn--outline { border: 1px solid #DCE6E7; background: #ffffff; color: #10262B; }
-.planBtn--primary { border: none; background: #155E6B; color: #ffffff; }
+.planBtn--primary { border: none; background: #0E5E6F; color: #ffffff; }
 
 /* --- Sağ sütun --- */
 .sideCol {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .missedCard {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 18px;
-    border: 1px solid #E07B73;
+    gap: 12px;
+    padding: 22px;
+    border: 1px solid #D9776F;
     border-radius: 20px;
-    background-color: #FDE4E2;
+    background-color: #FBE4E1;
 }
 
 .missedCard__head { display: flex; align-items: center; gap: 10px; }
@@ -761,20 +765,20 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     border-radius: 99px;
-    background-color: #C83A30;
+    background-color: #C1342B;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 800;
 }
 
-.missedCard__title { font-size: 15px; font-weight: 800; color: #C83A30; }
+.missedCard__title { font-size: 16px; font-weight: 800; color: #C1342B; }
 
 .missedCard__text {
     margin: 0;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.5;
     color: #3D2522;
@@ -784,18 +788,18 @@ main {
 
 .pillBtn {
     flex: 1;
-    height: 40px;
+    height: 44px;
     border-radius: 999px;
     font-family: 'Manrope', sans-serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
 }
-.pillBtn--primary { border: none; background-color: #155E6B; color: #ffffff; }
+.pillBtn--primary { border: none; background-color: #0E5E6F; color: #ffffff; }
 .pillBtn--light   { border: 1px solid #F0CFCB; background-color: #ffffff; color: #10262B; }
 
 .medsCard {
-    padding: 20px;
+    padding: 22px;
     border-radius: 20px;
     background-color: #ffffff;
 }
@@ -810,7 +814,7 @@ main {
 .medsCard__all {
     font-size: 13px;
     font-weight: 800;
-    color: #155E6B;
+    color: #0E5E6F;
     text-decoration: none;
 }
 
@@ -820,15 +824,15 @@ main {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 9px 0;
+    padding: 11px 0;
 }
 
 .medItem__icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex: 0 0 32px;
-    height: 32px;
+    flex: 0 0 36px;
+    height: 36px;
     border-radius: 10px;
 }
 
@@ -842,11 +846,81 @@ main {
     stroke-linejoin: round;
 }
 
-.medItem__icon--teal   { background-color: #DCEEF0; color: #155E6B; }
+.medItem__icon--teal   { background-color: #D8ECEF; color: #0E5E6F; }
 .medItem__icon--purple { background-color: #ECE6FA; color: #7B5CD6; }
 .medItem__icon--yellow { background-color: #FFF1D6; color: #D98C00; }
 .medItem__icon--blue   { background-color: #E1ECFA; color: #3B7BD4; }
 
 .medItem__text { display: flex; flex-direction: column; min-width: 0; }
-.medItem__name { font-size: 14px; font-weight: 800; color: #10262B; }
-.medItem__sub  { font-size: 12px; font-weight: 500; color: #587074; }
+.medItem__name { font-size: 15px; font-weight: 800; color: #10262B; }
+.medItem__sub  { font-size: 13px; font-weight: 500; color: #587074; }
+/* ===== Kenar çubuğu eklemeleri ===== */
+h1.nametitle { margin: 0; }
+
+.menu__count {
+    margin-left: auto;
+    flex: 0 0 auto;
+    min-width: 24px;
+    padding: 1px 8px;
+    border-radius: 99px;
+    background: #EEF4F4;
+    color: #3D4F52;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: center;
+    border: 1px solid #587074;
+}
+
+.menu__item span.menu__count { width: auto; min-height: 0; font-size: 12px; color: #3D4F52; }
+.menu__item.is-active span:not(.menu__count) { color: #0E5E6F; }
+
+.logoutForm { width: 100%; margin: 0; }
+
+.logoutBtn {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #DCE6E7;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #10262B;
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logoutBtn:hover { background-color: #F2F7F7; }
+
+.planEmpty {
+    margin: 0;
+    padding: 24px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #587074;
+    text-align: center;
+}
+
+/* ===== Dar ekranlar ===== */
+@media (max-width: 1180px) {
+    .topRow,
+    .mainScreen_bottomLine { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    main { flex-direction: column; }
+    .class_leftSidebar { flex: none; width: 100%; }
+    .blank { display: none; }
+    .mainArea { padding: 24px 16px; }
+    .mainArea_topTitle,
+    .planCard__head,
+    .nowCard,
+    .legend { flex-wrap: wrap; gap: 12px; }
+    .nowCard { justify-content: center; padding: 24px 20px; }
+    .planCard { padding: 20px 16px; }
+    .planRow { grid-template-columns: 48px 20px minmax(0, 1fr); gap: 8px 10px; padding: 12px 8px; }
+    .planRow__title { flex-wrap: wrap; }
+    .planBtn { grid-column: 3; justify-self: start; }
+    .planBtn--ghost,
+    .planBtn--muted { width: auto; padding: 0; }
+}

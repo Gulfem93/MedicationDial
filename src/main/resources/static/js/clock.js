@@ -1,6 +1,6 @@
 // "Now" kartı (pages/home.html):
 //  - [data-live-clock]  : büyük saat. Sunucu ilk değeri yazar, burada her dakika başında güncellenir.
-//  - .nowCard__info[data-window-start] : dozun onay aralığı ve kalan süre ("1 h 45 min left").
+//  - .nowCard__info[data-window-start] : dozun onay aralığı ve kalan süre ("1 sa 45 dk kaldı").
 // Saat dilimi sunucuyla aynı: Europe/Istanbul.
 (function () {
     const clocks = document.querySelectorAll('[data-live-clock]');
@@ -26,12 +26,12 @@
         return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     }
 
-    // 105 -> "1 h 45 min", 45 -> "45 min"
+    // 105 -> "1 sa 45 dk", 45 -> "45 dk"
     function duration(minutes) {
         const h = Math.floor(minutes / 60);
         const m = minutes % 60;
-        if (h && m) return h + ' h ' + m + ' min';
-        return h ? h + ' h' : m + ' min';
+        if (h && m) return h + ' sa ' + m + ' dk';
+        return h ? h + ' sa' : m + ' dk';
     }
 
     function updateDoseCard(card, nowText) {
@@ -42,15 +42,15 @@
         const start = toMinutes(card.dataset.windowStart);
         const end = toMinutes(card.dataset.windowEnd);
         const now = toMinutes(nowText);
-        const range = 'Confirm window ' + toHHMM(start) + '–' + toHHMM(end);
+        const range = 'Onay aralığı ' + toHHMM(start) + '–' + toHHMM(end);
 
         let rest;
         if (now < start) {
-            rest = 'opens in ' + duration(start - now);
+            rest = duration(start - now) + ' sonra açılır';
         } else if (now <= end) {
-            rest = duration(end - now) + ' left';
+            rest = duration(end - now) + ' kaldı';
         } else {
-            rest = 'window ended';
+            rest = 'aralık bitti';
         }
         target.textContent = range + ' · ' + rest;
     }

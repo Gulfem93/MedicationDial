@@ -3,6 +3,7 @@ package com.example.medicationdial.data;
 import java.time.LocalTime;
 
 import com.example.medicationdial.enums.DoseStatus;
+import com.example.medicationdial.models.MedicationModels;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
